@@ -14,19 +14,166 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Peça por e-mail o APK gratuito do app do Guia para Android e receba atualizações VIP antes da publicação na Google Play.">
-  <meta name="theme-color" content="#06111e">
-  <title>App do Guia para Android | Bento.host</title>
+  <meta name="theme-color" content="#f7f5ff">
+  <title>Bento.host | Tecnologia, IA e projetos digitais</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      color-scheme: light;
+      --text: #21183f;
+      --muted: #53496b;
+      --panel: #fff;
+      --line: #ded6f0;
+      --green: #4a23bc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: #f7f5ff;
+      font: 1rem/1.6 "DM Sans", system-ui, sans-serif;
+    }
+    a { color: #4320ac; }
+    :focus-visible { outline: 3px solid #5528c8; outline-offset: 4px; }
+    h1, h2, h3, h4 { font-family: Manrope, system-ui, sans-serif; line-height: 1.2; }
+    .site-header, main, .site-footer { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .site-header {
+      min-height: 76px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 24px;
+      padding-block: 16px;
+    }
+    .brand, .header-nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .brand { gap: 10px; font: 800 1.1rem Manrope, sans-serif; letter-spacing: .035em; }
+    .brand, .header-nav a { color: var(--text); text-decoration: none; }
+    .header-nav a { font-weight: 700; font-size: .9rem; }
+    .header-nav a:hover { text-decoration: underline; }
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 5px;
+      background: #7043e1;
+      box-shadow: inset 4px -4px #b8ed60;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 60px);
+      padding: clamp(24px, 5vw, 64px);
+      border: 1px solid #dbcdfb;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 92% 15%, #ffd6eb 0, transparent 36%),
+        radial-gradient(circle at 58% 100%, #d8f9ad 0, transparent 36%),
+        radial-gradient(#af93e750 1px, transparent 1.5px) 0 0 / 17px 17px,
+        #ebe2ff;
+    }
+    .eyebrow { color: #49328b; font-weight: 800; font-size: .78rem; letter-spacing: .11em; }
+    .hero h1 { margin: 12px 0; font-size: clamp(2.8rem, 7vw, 5.5rem); letter-spacing: -.075em; }
+    .hero h1 span { color: #5526c1; }
+    .hero-description { max-width: 44ch; font-size: 1.08rem; }
+    .hero-side { display: grid; gap: 14px; min-width: 0; }
+    .hero-logo {
+      display: block;
+      width: 100%;
+      max-height: 255px;
+      object-fit: contain;
+      background: #101225;
+      border-radius: 19px;
+      box-shadow: 0 10px 24px #39256b26;
+    }
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      background: #4b22ba;
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .primary-btn:hover { background: #37168e; }
+    .projects-section { margin-block: 34px; }
+    .section-title h2 { margin-bottom: 16px; font-size: clamp(1.4rem, 4vw, 2rem); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      align-items: start;
+      gap: 16px;
+    }
+    .featured, .project-card {
+      border: 1px solid var(--line);
+      background: var(--card-tint, #fff);
+      border-radius: 18px;
+      padding: clamp(16px, 2.4vw, 24px);
+      overflow-wrap: anywhere;
+    }
+    a.project-card { text-decoration: none; }
+    .featured h2, .project-card h3 { margin-top: 0; }
+    .expandable-card > .featured-content > h2:first-child,
+    .expandable-card > div > h3:first-of-type { display: none; }
+    .expandable-card[id="pantanal"], .expandable-card[id="solar"] { --card-tint: #effacb; }
+    .expandable-card[id="pousadas"], .expandable-card[id="class-bento"] { --card-tint: #f0e9ff; }
+    .expandable-card[id="carteira"], .expandable-card[id="cripto"] { --card-tint: #e2f7f7; }
+    .expandable-card[id="cozinha"], .expandable-card[id="casa"] { --card-tint: #fff1da; }
+    .expandable-card[id="tv"] { --card-tint: #ffe8f3; }
+    .project-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      margin-bottom: 6px;
+      border-radius: 9px;
+      background: #fff9;
+      color: #4926a1;
+      font-weight: 800;
+    }
+    .expandable-card > div > .project-icon, .wallet-illustration { display: none; }
+    .featured-details, .featured-features { display: grid; gap: 10px; }
+    .featured-details { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+    .featured-details article, .featured-features span {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fff9;
+    }
+    .featured-features { display: flex; flex-wrap: wrap; margin-top: 16px; }
+    .featured-footer { margin-top: 16px; }
+    .featured-footer span { display: block; }
+    .detail-icon, .featured-badge, .dev-badge { color: #5231a3; font-weight: 800; }
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+    .contact-intro, .contact-actions { display: flex; align-items: center; gap: 14px; }
+    .contact-intro p { margin: 0; color: var(--muted); }
+    .contact-actions a { padding: 5px 8px; text-decoration: none; }
+    .site-footer { padding-block: 24px; color: var(--muted); font-size: .85rem; }
+    @media (max-width: 680px) {
+      .site-header, main, .site-footer { width: calc(100% - 28px); }
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .header-nav { gap: 10px 14px; }
+    }
     .home-highlights {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
       align-items: start;
       gap: 20px;
-      margin-bottom: 28px;
+      margin-block: 24px;
     }
     .expandable-card {
       align-self: start;
@@ -34,7 +181,7 @@
     }
     .expandable-card > summary {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 8px 16px;
       align-items: center;
       cursor: pointer;
@@ -47,6 +194,13 @@
       grid-row: 1;
       color: var(--green);
       font-size: 1.5rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #fff;
     }
     .expandable-card[open] > summary::after { content: "−"; }
     .expandable-card > summary:focus-visible {
@@ -54,6 +208,7 @@
       outline-offset: 5px;
     }
     .card-summary-title { font-size: 1.15rem; font-weight: 800; }
+    .card-summary-title .project-icon { margin: 0 8px 0 0; vertical-align: middle; }
     .card-summary-preview {
       grid-column: 1 / -1;
       color: var(--muted);
@@ -80,13 +235,12 @@
     }
     .expandable-card > :is(section, aside, article, div):not(.card-share-status) {
       margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
     }
   </style>
 </head>
 <body>
-  <div class="page-glow glow-one"></div>
-  <div class="page-glow glow-two"></div>
-
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Bento.host">
       <span class="brand-dot"></span>
@@ -96,7 +250,6 @@
     <nav class="header-nav" aria-label="Navegação principal">
       <a href="#inicio">App do Guia</a>
       <a href="#projetos">Projetos</a>
-      <a href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
     </nav>
   </header>
@@ -104,7 +257,7 @@
   <main>
     <section class="hero" id="inicio">
       <div class="hero-copy">
-        <p class="eyebrow">EM DESENVOLVIMENTO · ANDROID</p>
+        <p class="eyebrow">TECNOLOGIA DA INFORMAÇÃO E IA</p>
         <h1>App do <span>Guia</span></h1>
         <p class="hero-description">
           Peça por e-mail o APK gratuito da versão de testes do app do Guia.
@@ -115,11 +268,14 @@
         </a>
       </div>
 
-      <aside class="featured featured-content" aria-labelledby="acesso-vip">
-        <h2 id="acesso-vip">Acesso VIP</h2>
-        <p>Participe dos testes e receba novas versões antes de elas chegarem à Google Play.</p>
-        <p>Encontrou um problema ou tem uma sugestão? Responda ao e-mail de acesso e conte como foi usar o app.</p>
-      </aside>
+      <div class="hero-side">
+        <img class="hero-logo" src="logo.png" alt="IA HAHAHA Soluções">
+        <aside class="featured featured-content" aria-labelledby="acesso-vip">
+          <h2 id="acesso-vip">Acesso VIP</h2>
+          <p>Participe dos testes e receba novas versões antes de elas chegarem à Google Play.</p>
+          <p>Encontrou um problema ou tem uma sugestão? Responda ao e-mail de acesso e conte como foi usar o app.</p>
+        </aside>
+      </div>
     </section>
 
     <div class="home-highlights">
@@ -229,9 +385,7 @@
 
     <section class="projects-section" id="projetos">
       <div class="section-title">
-        <span></span>
         <h2>Outros projetos do ecossistema Bento</h2>
-        <span></span>
       </div>
 
       <div class="projects-grid">
@@ -308,8 +462,8 @@
     © <span id="year"></span> BENTO.HOST — Todos os direitos reservados.
   </footer>
 
-  <script src="app.js"></script>
   <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
     const homepageCards = [
       ['app-guia', '.hero aside', 'App do Guia · Acesso VIP'],
       ['pantanal', '[aria-labelledby="pantanal-title"]'],
@@ -340,6 +494,12 @@
       const label = document.createElement('span');
       label.className = 'card-summary-title';
       label.textContent = title;
+      const icon = content.querySelector('.project-icon');
+      if (icon) {
+        const iconLabel = icon.cloneNode(true);
+        iconLabel.setAttribute('aria-hidden', 'true');
+        label.prepend(iconLabel);
+      }
       summary.append(label);
       if (summaryText) {
         const preview = document.createElement('span');
