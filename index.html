@@ -13,8 +13,8 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Peça por e-mail o APK gratuito do app do Guia para Android e receba atualizações VIP antes da publicação na Google Play.">
-  <meta name="theme-color" content="#f7f5ff">
+  <meta name="description" content="Conheça o GUIA MT para Android. Peça o APK gratuito por e-mail e receba atualizações VIP antes da publicação na Google Play.">
+  <meta name="theme-color" content="#0b1020">
   <title>Bento.host | Tecnologia, IA e projetos digitais</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -238,6 +238,71 @@
       padding-top: 12px;
       border-top: 1px solid var(--line);
     }
+    :root {
+      color-scheme: dark;
+      --text: #f6f3ff;
+      --muted: #c1bbd4;
+      --panel: #191c32;
+      --line: #424561;
+      --green: #bded85;
+    }
+    body { background: #0b1020; }
+    a { color: #d8c9ff; }
+    :focus-visible { outline-color: #c9a9ff; }
+    .hero {
+      border-color: #524470;
+      background:
+        radial-gradient(circle at 93% 12%, #583269 0, transparent 41%),
+        radial-gradient(circle at 60% 100%, #16423a 0, transparent 42%),
+        radial-gradient(#b79bf35c 1px, transparent 1.5px) 0 0 / 17px 17px,
+        #211b3b;
+    }
+    .eyebrow { color: #dcd0ff; }
+    .hero h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+    .hero h1 .guia-name { color: #f6f3ff; }
+    .mt-flag {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      width: clamp(42px, 8vw, 72px);
+      aspect-ratio: 10 / 7;
+      border: 1px solid #94aaff;
+      border-radius: 5px;
+      background: #173b94;
+    }
+    .mt-flag::before, .mt-flag::after, .mt-flag i {
+      content: "";
+      grid-area: 1 / 1;
+    }
+    .mt-flag::before {
+      width: 87%;
+      height: 83%;
+      background: white;
+      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    }
+    .mt-flag::after {
+      z-index: 1;
+      width: 29%;
+      aspect-ratio: 1;
+      background: #ffdc3d;
+      clip-path: polygon(50% 0, 62% 35%, 100% 38%, 71% 60%, 81% 98%, 50% 75%, 19% 98%, 29% 60%, 0 38%, 38% 35%);
+    }
+    .mt-flag i { width: 32%; aspect-ratio: 1; border-radius: 50%; background: #06723b; }
+    .featured, .project-card, .contact-bar { background: var(--card-tint, var(--panel)); }
+    .expandable-card[id="pantanal"], .expandable-card[id="solar"] { --card-tint: #203222; }
+    .expandable-card[id="pousadas"], .expandable-card[id="class-bento"] { --card-tint: #2b2242; }
+    .expandable-card[id="carteira"], .expandable-card[id="cripto"] { --card-tint: #153239; }
+    .expandable-card[id="cozinha"], .expandable-card[id="casa"] { --card-tint: #352818; }
+    .expandable-card[id="tv"] { --card-tint: #39233c; }
+    .project-icon, .featured-details article, .featured-features span,
+    .expandable-card > summary::after { background: #ffffff14; }
+    .project-icon, .detail-icon, .featured-badge, .dev-badge { color: #e0d2ff; }
+    .primary-btn { background: #c9b3ff; color: #21143e; }
+    .primary-btn:hover { background: #e3d5ff; }
+    .guia-modules { margin-block: 20px; display: grid; gap: 12px; }
+    .guia-modules h3, .guia-modules h4, .guia-modules p { margin: 0; }
+    .guia-modules article { padding-left: 12px; border-left: 2px solid #a98ce7; }
+    .guia-modules h4 { margin-bottom: 3px; }
   </style>
 </head>
 <body>
@@ -248,7 +313,7 @@
     </a>
 
     <nav class="header-nav" aria-label="Navegação principal">
-      <a href="#inicio">App do Guia</a>
+      <a href="#inicio">GUIA MT</a>
       <a href="#projetos">Projetos</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -258,12 +323,12 @@
     <section class="hero" id="inicio">
       <div class="hero-copy">
         <p class="eyebrow">TECNOLOGIA DA INFORMAÇÃO E IA</p>
-        <h1>App do <span>Guia</span></h1>
+        <h1><span class="guia-name">GUIA MT</span><span class="mt-flag" role="img" aria-label="Bandeira de Mato Grosso"><i></i></span></h1>
         <p class="hero-description">
-          Peça por e-mail o APK gratuito da versão de testes do app do Guia.
+          Peça por e-mail o APK gratuito da versão de testes do GUIA MT.
           Você recebe o arquivo para instalar no Android.
         </p>
-        <a class="primary-btn" href="mailto:gui@bento.host?subject=Solicita%C3%A7%C3%A3o%20do%20APK%20do%20app%20do%20Guia">
+        <a class="primary-btn" href="mailto:gui@bento.host?subject=Solicita%C3%A7%C3%A3o%20do%20APK%20do%20GUIA%20MT">
           Solicitar APK grátis por e-mail <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -273,6 +338,25 @@
         <aside class="featured featured-content" aria-labelledby="acesso-vip">
           <h2 id="acesso-vip">Acesso VIP</h2>
           <p>Participe dos testes e receba novas versões antes de elas chegarem à Google Play.</p>
+          <div class="guia-modules">
+            <h3>Como funciona o GUIA MT</h3>
+            <article>
+              <h4>Avistamentos</h4>
+              <p>Registre os animais observados e associe os avistamentos à expedição.</p>
+            </article>
+            <article>
+              <h4>Expedições</h4>
+              <p>Reúna as informações da saída, como roteiro e datas, para organizar a expedição.</p>
+            </article>
+            <article>
+              <h4>Orçamentos</h4>
+              <p>Organize os custos da expedição e prepare o valor a apresentar aos interessados.</p>
+            </article>
+            <article>
+              <h4>Publicação</h4>
+              <p>Com a expedição pronta, publique na página inicial do site para que os visitantes possam conhecer a proposta.</p>
+            </article>
+          </div>
           <p>Encontrou um problema ou tem uma sugestão? Responda ao e-mail de acesso e conte como foi usar o app.</p>
         </aside>
       </div>
@@ -465,7 +549,7 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
     const homepageCards = [
-      ['app-guia', '.hero aside', 'App do Guia · Acesso VIP'],
+      ['app-guia', '.hero aside', 'GUIA MT · Módulos e acesso VIP'],
       ['pantanal', '[aria-labelledby="pantanal-title"]'],
       ['pousadas', '[aria-labelledby="pousada-title"]'],
       ['carteira', '#sobre'],
