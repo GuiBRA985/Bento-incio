@@ -23,8 +23,63 @@
   <style>
     .home-highlights {
       display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+      align-items: start;
       gap: 20px;
       margin-bottom: 28px;
+    }
+    .expandable-card {
+      align-self: start;
+      scroll-margin-top: 20px;
+    }
+    .expandable-card > summary {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 16px;
+      align-items: center;
+      cursor: pointer;
+      list-style: none;
+    }
+    .expandable-card > summary::-webkit-details-marker { display: none; }
+    .expandable-card > summary::after {
+      content: "+";
+      grid-column: 2;
+      grid-row: 1;
+      color: var(--green);
+      font-size: 1.5rem;
+    }
+    .expandable-card[open] > summary::after { content: "−"; }
+    .expandable-card > summary:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 5px;
+    }
+    .card-summary-title { font-size: 1.15rem; font-weight: 800; }
+    .card-summary-preview {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+    .card-share {
+      margin-top: 16px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+    .card-share-status { color: var(--muted); }
+    .card-share-status:empty { display: none; }
+    .card-share-status textarea {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      font: inherit;
+    }
+    .expandable-card > :is(section, aside, article, div):not(.card-share-status) {
+      margin-top: 16px;
     }
   </style>
 </head>
@@ -254,6 +309,119 @@
   </footer>
 
   <script src="app.js"></script>
+  <script>
+    const homepageCards = [
+      ['app-guia', '.hero aside', 'App do Guia · Acesso VIP'],
+      ['pantanal', '[aria-labelledby="pantanal-title"]'],
+      ['pousadas', '[aria-labelledby="pousada-title"]'],
+      ['carteira', '#sobre'],
+      ['cozinha', '.project-card[href="https://cozinha.bento.host"]'],
+      ['class-bento', '.project-card[href="https://class.bento.host"]'],
+      ['casa', '.project-card[href="https://casa.bento.host"]'],
+      ['cripto', '.project-card[href="https://cripto.bento.host"]'],
+      ['solar', '.project-card[href="https://solar.bento.host"]'],
+      ['tv', '.project-card[href="https://tv.bento.host"]'],
+      ['forex', '.project-card.disabled']
+    ];
+
+    for (const [id, selector, customTitle] of homepageCards) {
+      let content = document.querySelector(selector);
+      if (!content) continue;
+
+      const title = customTitle || content.querySelector('h2, h3').textContent.trim();
+      const summaryText = content.querySelector('p')?.textContent.trim();
+      const details = document.createElement('details');
+      details.id = id;
+      details.className = content.classList.contains('project-card')
+        ? 'project-card expandable-card'
+        : 'featured expandable-card';
+
+      const summary = document.createElement('summary');
+      const label = document.createElement('span');
+      label.className = 'card-summary-title';
+      label.textContent = title;
+      summary.append(label);
+      if (summaryText) {
+        const preview = document.createElement('span');
+        preview.className = 'card-summary-preview';
+        preview.textContent = summaryText;
+        summary.append(preview);
+      }
+      details.append(summary);
+      content.before(details);
+
+      if (content instanceof HTMLAnchorElement) {
+        const body = document.createElement('div');
+        const visit = document.createElement('a');
+        visit.href = content.href;
+        visit.textContent = 'Visitar ' + title;
+        body.append(...content.childNodes);
+        body.querySelector('small')?.remove();
+        body.append(visit);
+        content.remove();
+        content = body;
+      }
+      content.classList.remove('project-card', 'disabled', 'featured');
+      if (id === 'app-guia') {
+        content.prepend(document.querySelector('.hero-copy .hero-description').cloneNode(true));
+        content.append(document.querySelector('.hero-copy .primary-btn').cloneNode(true));
+      }
+      const text = [title, ...Array.from(content.querySelectorAll('h3, h4, p, a'), element => {
+        const line = element.textContent.trim().replace(/\s+/g, ' ');
+        return element.matches('a') ? line + ' ' + element.href : line;
+      }).filter(line => line && line !== title)].join('\n\n');
+      details.append(content);
+
+      const share = document.createElement('button');
+      share.type = 'button';
+      share.className = 'card-share';
+      share.textContent = 'Compartilhar cartão';
+      const status = document.createElement('div');
+      status.className = 'card-share-status';
+      status.setAttribute('aria-live', 'polite');
+      details.append(share, status);
+
+      share.addEventListener('click', async () => {
+        const url = new URL('https://bento.host/');
+        url.hash = id;
+        const message = text + '\n\n' + url.href;
+        status.replaceChildren();
+        if (navigator.share) {
+          try {
+            await navigator.share({ title, text, url: url.href });
+            return;
+          } catch (error) {
+            if (error.name === 'AbortError') return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(message);
+          status.textContent = 'Conteúdo e link copiados.';
+        } catch {
+          const field = document.createElement('textarea');
+          field.readOnly = true;
+          field.rows = 5;
+          field.value = message;
+          field.setAttribute('aria-label', 'Conteúdo do cartão para copiar');
+          status.append('Copie o conteúdo abaixo.', field);
+          field.select();
+        }
+      });
+    }
+
+    function openLinkedCard() {
+      const id = location.hash.slice(1);
+      const target = document.getElementById(id);
+      const card = target?.closest('details.expandable-card');
+      if (!card) return;
+      card.open = true;
+      card.scrollIntoView({ block: 'start' });
+    }
+
+    window.addEventListener('hashchange', openLinkedCard);
+    window.addEventListener('load', openLinkedCard);
+    openLinkedCard();
+  </script>
 </body>
 </html>
 
